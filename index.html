@@ -2525,35 +2525,6 @@ html.pf-modal-open { overflow: hidden; }
 .mg-screen figcaption { display: grid; gap: 2px; font-size: 12px; line-height: 1.6; word-break: keep-all; }
 .mg-screen figcaption b { font-size: 13px; font-weight: 500; }
 .mg-screen figcaption span { color: var(--text-secondary); }
-.sg-stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.sg-stack > div { display: grid; gap: 2px; padding: 8px 12px; border: 0.5px solid var(--border); border-left: 3px solid; border-radius: 8px; background: var(--surface-2); }
-.sg-stack span { font-size: 11px; font-weight: 500; }
-.sg-stack b { font-size: 13px; font-weight: 500; word-break: keep-all; }
-.sg-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.sg-stats > div { padding: 12px 14px; border-radius: 8px; background: var(--surface-2); border: 0.5px solid var(--border); }
-.sg-stats b { display: block; font-size: 20px; font-weight: 600; color: var(--text-accent); }
-.sg-stats span { display: block; margin: 2px 0 6px; font-size: 12px; font-weight: 500; }
-.sg-stats p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--text-secondary); word-break: keep-all; }
-.sg-tbl { overflow-x: auto; border: 0.5px solid var(--border); border-radius: 8px; }
-.sg-tbl table { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.55; }
-.sg-tbl th, .sg-tbl td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 0.5px solid var(--border); word-break: keep-all; }
-.sg-tbl tr:last-child td { border-bottom: 0; }
-.sg-tbl th { font-weight: 500; color: var(--text-secondary); background: var(--surface-2); white-space: nowrap; }
-.sg-tbl .n { text-align: right; white-space: nowrap; }
-.sg-tbl .p { color: var(--text-accent); font-weight: 600; }
-.sg-tbl .nm { white-space: nowrap; font-weight: 500; }
-.sg-tbl small { display: block; font-size: 11px; color: var(--text-muted); font-weight: 400; }
-.sg-tbl em { font-style: normal; font-size: 10.5px; margin-left: 4px; padding: 1px 6px; border-radius: 99px; background: var(--bg-accent); color: var(--text-accent); }
-.sg-tbl + .ac-notes { margin-top: 10px; }
-.sg-ex { display: grid; gap: 22px; }
-.sg-ex figure { margin: 0; display: grid; gap: 10px; }
-.sg-ex figcaption { display: grid; gap: 6px; font-size: 12.5px; line-height: 1.6; }
-.sg-ex figcaption b { font-size: 14px; font-weight: 600; }
-.sg-ex q { justify-self: start; padding: 4px 12px; border-radius: 99px; background: var(--bg-accent); color: var(--text-accent); font-size: 12.5px; }
-.sg-ex q::before, .sg-ex q::after { content: ""; }
-.sg-ex ul { margin: 0; padding-left: 18px; color: var(--text-secondary); }
-.sg-ex img { display: block; width: 100%; height: auto; border-radius: 8px; border: 0.5px solid var(--border); }
-@media (max-width: 640px) { .sg-tbl table.sg-wide { min-width: 600px; } .sg-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sg-stats { grid-template-columns: minmax(0, 1fr); } }
 .ac-lede { margin: 16px 0 0; font-size: 14px; line-height: 1.75; color: var(--text-secondary); word-break: keep-all; }
 .ac-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; counter-reset: acstep; }
 .ac-flow li { counter-increment: acstep; background: var(--surface-1); border: 0.5px solid var(--border); border-radius: 10px; padding: 12px; display: grid; gap: 4px; align-content: start; }
@@ -2606,6 +2577,39 @@ html.pf-modal-open { overflow: hidden; }
 .ac-doc-foot { border-top: 0.5px solid var(--border); margin-top: 16px; padding-top: 12px; text-align: right; }
 .ac-doc-foot p { margin: 2px 0; color: var(--text-primary); }
 .ac-note { margin: 16px 0 0; font-size: 12px; color: var(--text-muted); }
+.sg-tech { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sg-tech div { background: var(--surface-1); border: 0.5px solid var(--border); border-left: 3px solid var(--c); border-radius: 8px; padding: 9px 12px; display: grid; gap: 1px; }
+.sg-tech small { font-size: 11px; font-weight: 500; color: var(--c); }
+.sg-tech b { font-size: 13px; font-weight: 500; }
+.sg-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sg-stats div { background: var(--surface-1); border: 0.5px solid var(--border); border-radius: 10px; padding: 12px; display: grid; gap: 2px; align-content: start; }
+.sg-stats strong { font-size: 20px; font-weight: 600; color: var(--text-accent); }
+.sg-stats b { font-size: 13px; font-weight: 500; }
+.sg-stats span { font-size: 12px; line-height: 1.6; color: var(--text-secondary); word-break: keep-all; }
+.sg-table-wrap { overflow-x: auto; border: 0.5px solid var(--border); border-radius: 10px; }
+.sg-table { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.6; }
+.sg-table th, .sg-table td { padding: 8px 12px; border-top: 0.5px solid var(--border); text-align: left; vertical-align: middle; word-break: keep-all; }
+.sg-table thead th { border-top: 0; background: var(--surface-1); font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
+.sg-table td.n, .sg-table th.n { text-align: right; white-space: nowrap; }
+.sg-table .pick { color: var(--text-accent); font-weight: 600; }
+.sg-table small { display: block; font-size: 11px; color: var(--text-muted); }
+.sg-table td:first-child { min-width: 150px; }
+.sg-table td:nth-child(2):not(.n) { min-width: 220px; }
+.sg-tag { font-size: 10px; color: var(--text-accent); background: var(--bg-accent); padding: 1px 6px; border-radius: var(--radius); margin-left: 4px; vertical-align: 1px; }
+.sg-why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.sg-why div { border-left: 2px solid var(--border-accent); padding-left: 10px; font-size: 13px; line-height: 1.6; color: var(--text-secondary); word-break: keep-all; }
+.sg-why b { display: block; font-size: 12px; font-weight: 500; color: var(--text-accent); }
+.sg-demo { display: grid; gap: 8px; padding: 0 0 16px; }
+.sg-demo + .sg-demo { padding-top: 16px; border-top: 0.5px solid var(--border); }
+.sg-demo-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.sg-demo-head i { font-style: normal; font-family: var(--font-mono); font-size: 11px; color: var(--text-accent); }
+.sg-demo-head b { font-size: 14px; font-weight: 500; }
+.sg-q { font-size: 12px; color: var(--text-secondary); background: var(--surface-1); border: 0.5px solid var(--border); border-radius: 999px; padding: 2px 10px; }
+.sg-demo ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.7; color: var(--text-secondary); word-break: keep-all; }
+.sg-demo img { display: block; width: 100%; height: auto; border-radius: 8px; border: 0.5px solid var(--border); }
+@media (max-width: 600px) {
+  .sg-tech, .sg-stats, .sg-why { grid-template-columns: minmax(0, 1fr); }
+}
 .pf-featured { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .pf-featured-img { display: block; width: 100%; height: 100%; min-height: 240px; object-fit: cover; object-position: left top; background: #0e0d0b; }
 .pf-featured-body { padding: 18px 20px; }
@@ -2714,7 +2718,7 @@ html.pf-modal-open { overflow: hidden; }
 <p style="margin:0;font-size:16px;font-weight:500">마인드프로 · 과장 · 웹개발</p>
 <span style="font-size:12px;color:var(--text-muted)">2024.10 – 2026.06</span>
 </div>
-<p style="margin:2px 0 12px;font-size:13px;color:var(--text-secondary)">SI·SM·솔루션 · React, Java, MySQL, Oracle, GitLab</p>
+<p style="margin:2px 0 0;font-size:13px;color:var(--text-secondary)">SI·SM·솔루션 · React, Java, MySQL, Oracle, GitLab</p>
 <div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);font-size:13px">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
 <p style="margin:0;font-weight:500">└ MindFlow · 문제은행 솔루션</p>
@@ -2742,7 +2746,7 @@ html.pf-modal-open { overflow: hidden; }
 <p style="margin:0;font-size:16px;font-weight:500">이지솔루션 · 대리 · 웹개발1팀</p>
 <span style="font-size:12px;color:var(--text-muted)">2022.03 – 2024.03</span>
 </div>
-<p style="margin:2px 0 12px;font-size:13px;color:var(--text-secondary)">해외 배송대행·물류 솔루션 · Classic ASP, Java, Spring Boot, MSSQL</p>
+<p style="margin:2px 0 0;font-size:13px;color:var(--text-secondary)">해외 배송대행·물류 솔루션 · Classic ASP, Java, Spring Boot, MSSQL</p>
 <div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);font-size:13px">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
 <p style="margin:0;font-weight:500">└ 배송대행·물류 솔루션</p>
@@ -2770,7 +2774,7 @@ html.pf-modal-open { overflow: hidden; }
 <p style="margin:0;font-size:16px;font-weight:500">이피피에스 · 사원 · 솔루션사업부 1팀</p>
 <span style="font-size:12px;color:var(--text-muted)">2021.01 – 2021.08</span>
 </div>
-<p style="margin:2px 0 12px;font-size:13px;color:var(--text-secondary)">ERP·SCM 솔루션 · Java, Spring, AngularJS, MS-SQL, MySQL</p>
+<p style="margin:2px 0 0;font-size:13px;color:var(--text-secondary)">ERP·SCM 솔루션 · Java, Spring, AngularJS, MS-SQL, MySQL</p>
 <div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);font-size:13px">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
 <p style="margin:0;font-weight:500">└ 대동공업 전자구매</p>
@@ -2876,13 +2880,13 @@ html.pf-modal-open { overflow: hidden; }
 </div>
 <p style="margin:16px 0 8px;font-size:12px;color:var(--text-muted)">개인·팀 프로젝트</p>
 <div class="pf-card-open pf-featured" data-modal="modal-seoulguide" role="button" tabindex="0" aria-haspopup="dialog" style="background:var(--surface-2);border:2px solid var(--border-accent);border-radius:12px;overflow:hidden;margin-bottom:12px">
-<img class="pf-featured-img" src="img/seoulguide/home.jpg" alt="서울시 안내도우미 첫 화면. 어디로 가 볼까요? 안내와 데이터에 담긴 장소 분류, 서울 지도" style="object-position:left center">
+<img class="pf-featured-img" src="img/seoulguide/home.jpg" alt="서울시 안내도우미 첫 화면. 데이터에 담긴 장소 분류, 질문 입력창, 서울 지도" style="background:#FFFFFF">
 <div class="pf-featured-body">
-<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px"><span style="font-size:11px;background:var(--bg-accent);color:var(--text-accent);padding:2px 8px;border-radius:var(--radius)">대표 프로젝트</span><span style="font-size:12px;color:var(--text-muted)">개인 · RAG 챗봇 · 2일</span></div>
+<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px"><span style="font-size:11px;background:var(--bg-accent);color:var(--text-accent);padding:2px 8px;border-radius:var(--radius)">대표 프로젝트</span><span style="font-size:12px;color:var(--text-muted)">개인 · RAG 장소 안내 챗봇 · 2일</span></div>
 <p style="margin:0 0 4px;font-size:18px;font-weight:500">서울시 안내도우미</p>
-<p style="margin:0 0 12px;font-size:13px;color:var(--text-secondary);line-height:1.6">서울시 공공데이터 2,266곳을 벡터 DB에 담아, 챗봇처럼 물으면 조건에 맞는 장소와 지하철 길을 안내하는 로컬 RAG 서비스</p>
-<div class="pf-featured-feats"><span><i class="ti ti-filter" aria-hidden="true"></i> 조건 추출·필터 검색</span><span><i class="ti ti-database" aria-hidden="true"></i> 벡터 DB 의미 검색</span><span><i class="ti ti-message-chatbot" aria-hidden="true"></i> 로컬 LLM 근거 기반 설명</span><span><i class="ti ti-route" aria-hidden="true"></i> 지하철 최단 경로</span></div>
-<div style="display:flex;gap:4px;flex-wrap:wrap;font-size:11px;margin-bottom:12px"><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Claude Code</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Python</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">FastAPI</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Chroma</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">multilingual-e5-small</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">EXAONE 3.5</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Ollama</span></div>
+<p style="margin:0 0 12px;font-size:13px;color:var(--text-secondary);line-height:1.6">벡터 DB와 챗봇을 활용한 서울시 공공데이터 기반 장소 안내 프로젝트. 서울시 공공데이터 2,266곳을 질문 하나로 찾고, 로컬 LLM이 카드 정보만 근거로 설명합니다</p>
+<div class="pf-featured-feats"><span><i class="ti ti-search" aria-hidden="true"></i> 의미 기반 벡터 검색</span><span><i class="ti ti-filter" aria-hidden="true"></i> 질문에서 조건 자동 추출</span><span><i class="ti ti-sparkles" aria-hidden="true"></i> 로컬 LLM AI 설명</span><span><i class="ti ti-train" aria-hidden="true"></i> 지하철 길찾기</span></div>
+<div style="display:flex;gap:4px;flex-wrap:wrap;font-size:11px;margin-bottom:12px"><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Claude Code</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Python</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">FastAPI</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Chroma</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">multilingual-e5</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">EXAONE 3.5</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Ollama</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Leaflet</span></div>
 <div style="display:flex;gap:12px;font-size:12px;color:var(--text-accent)"><span><i class="ti ti-zoom-in" aria-hidden="true"></i> 상세보기</span></div>
 </div>
 </div>
@@ -2952,82 +2956,6 @@ html.pf-modal-open { overflow: hidden; }
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding:8px 0;border-top:0.5px solid var(--border)"><div><p style="margin:0;font-weight:500">학점은행제</p><p style="margin:0;color:var(--text-secondary)">경영학 학사 · 학점 3.71/4.5</p></div><span style="font-size:12px;color:var(--text-muted)">2010.12 – 2015.02</span></div>
 </div>
 </div>
-<dialog class="pf-modal" id="modal-seoulguide" aria-labelledby="modal-seoulguide-title">
-<div class="pf-modal-head">
-<div><p id="modal-seoulguide-title" class="pf-modal-title">서울시 안내도우미</p><p class="pf-modal-sub">벡터 DB · 로컬 LLM RAG 챗봇 · 개인 프로젝트</p></div>
-<button type="button" class="pf-modal-close" aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button>
-</div>
-<div class="pf-modal-body">
-<dl class="pf-modal-info">
-<dt>기간</dt><dd>2026.12.02 ~ 2026.12.03 (2일)</dd>
-<dt>역할</dt><dd>기획 · 데이터 가공 · 검색 · 서버 · 화면 · 성능 평가 (1인)</dd>
-</dl>
-<p class="ac-lede">서울시 공공데이터를 벡터 DB에 담아, 챗봇처럼 물으면 장소와 길을 안내하는 RAG 프로젝트입니다.</p>
-
-<p class="pf-modal-label">사용 기술</p>
-<div class="sg-stack">
-<div style="border-left-color:var(--border-accent)"><span style="color:var(--text-accent)">언어</span><b>Python · JavaScript</b></div>
-<div style="border-left-color:var(--border-success)"><span style="color:var(--text-success)">서버</span><b>FastAPI</b></div>
-<div style="border-left-color:var(--border-pro)"><span style="color:var(--text-pro)">벡터 DB</span><b>Chroma</b></div>
-<div style="border-left-color:var(--border-warning)"><span style="color:var(--text-warning)">임베딩 모델</span><b>multilingual-e5-small</b></div>
-<div style="border-left-color:var(--border-danger)"><span style="color:var(--text-danger)">로컬 LLM</span><b>EXAONE 3.5 7.8B</b></div>
-<div style="border-left-color:var(--border)"><span style="color:var(--text-secondary)">데이터 출처</span><b>서울 열린데이터광장 · 서울교통공사</b></div>
-</div>
-
-<p class="pf-modal-label">데이터와 청킹 · 공공데이터 7종을 하나의 장소 목록으로 통합, 장소 1곳 = 문서 1개</p>
-<div class="sg-stats">
-<div><b>7종</b><span>서울시 공공데이터</span><p>문화시설 1,083곳 · 서울미래유산 411곳 · 전통시장 353곳 · 주요 공원 142곳 · 거리·상권 128곳 · 공공도서관 103곳 · 대표 관광 장소 46곳</p></div>
-<div><b>2,266곳</b><span>장소 수</span><p>7종 통합 후 장소별 가까운 지하철역·거리 계산. 지하철: 서울교통공사 1~8호선 241개 역</p></div>
-<div><b>1곳 = 문서 1개</b><span>청킹 방식</span><p>짧고 완결된 장소 정보라 분할 없이 사용. 이름·위치·요금을 문서 앞에 배치</p></div>
-</div>
-
-<p class="pf-modal-label">임베딩 모델 · 다국어 모델(multilingual-e5-small) vs 한국어 전용 모델(ko-sroberta-multitask), 같은 질문으로 비교</p>
-<div class="sg-tbl"><table>
-<thead><tr><th>항목</th><th class="n">e5-small <em>선택</em></th><th class="n">ko-sroberta</th></tr></thead>
-<tbody>
-<tr><td>검색 순위 점수<small>nDCG@4: 상위 4곳의 정답 수와 순서를 반영한 점수, 100점 만점</small></td><td class="n p">85.9점</td><td class="n">76.6점</td></tr>
-<tr><td>검색 한 번에 걸리는 시간 (중간값)</td><td class="n p">9.1ms</td><td class="n">17.6ms</td></tr>
-<tr><td>장소 2,266곳을 저장하는 시간</td><td class="n p">168초</td><td class="n">195초</td></tr>
-<tr><td>벡터 크기<small>작을수록 메모리 사용 적음</small></td><td class="n p">384</td><td class="n">768</td></tr>
-<tr><td>한 번에 읽을 수 있는 길이</td><td class="n p">512토큰</td><td class="n">128토큰</td></tr>
-</tbody>
-</table></div>
-
-<p class="pf-modal-label">검색 방식 비교 · 키워드 검색(BM25) vs 벡터 검색(e5) vs 하이브리드(BM25 + e5) → 벡터 검색 선택</p>
-<div class="sg-tbl"><table class="sg-wide">
-<thead><tr><th>방식</th><th>설명</th><th class="n">검색 순위 점수</th><th class="n">검색 시간</th></tr></thead>
-<tbody>
-<tr><td class="nm">BM25<small>키워드 검색</small></td><td>단어 기반 검색 · 질문 단어의 출현 빈도와 희소성으로 점수 계산 · 빠르지만 단어가 겹쳐야 검색 가능</td><td class="n">83.3점</td><td class="n">1.3ms</td></tr>
-<tr><td class="nm">e5 <em>선택</em><small>벡터 검색</small></td><td>의미 기반 검색(다국어 모델) · 질문과 장소 설명을 벡터로 변환해 뜻의 가까움으로 검색 · 표현이 달라도 검색 가능(예: "조용히 책 읽을 곳")</td><td class="n p">85.9점</td><td class="n p">9.1ms</td></tr>
-<tr><td class="nm">하이브리드<small>키워드 + 벡터</small></td><td>BM25 + e5 순위 결합 · 두 방식의 장점 결합 · 검색 구조 2개와 순위 결합 규칙 관리 필요</td><td class="n">87.4점</td><td class="n">10.3ms</td></tr>
-</tbody>
-</table></div>
-<dl class="ac-notes">
-<div><dt>키워드 검색(BM25) 대비</dt><dd>검색 시간은 더 길지만(9.1ms vs 1.3ms) 의미 기반 검색 · 표현이 달라도 검색 가능</dd></div>
-<div><dt>하이브리드 대비</dt><dd>검색 시간 더 짧음(9.1ms vs 10.3ms) · 검색 구조 1개로 단순</dd></div>
-</dl>
-
-<p class="pf-modal-label">기능 예시 · 실제 서비스 화면, 로컬 PC에서 실행</p>
-<div class="sg-ex">
-<figure>
-<figcaption><b>01 조건 검색</b><q>종로 쪽 무료 박물관, 역에서 가까운 곳</q><ul><li>질문에서 자치구 · 카테고리 · 무료 · 역 500m 이내 조건 자동 추출</li><li>조건 칩 · 장소 카드(요금 · 운영시간 · 가까운 역) · 지도 핀</li><li>카드 정보만 근거로 한 AI 설명</li></ul></figcaption>
-<img src="img/seoulguide/search.jpg" alt="조건 검색 화면: 종로구 무료 박물관 4곳 카드와 지도" loading="lazy">
-</figure>
-<figure>
-<figcaption><b>02 의미 검색</b><q>서울 야경 볼만한 곳</q><ul><li>장소명이나 카테고리 없이 뜻으로 검색</li><li>야경 명소 4곳 카드 · 지도 핀</li><li>무료 · 유료 구분까지 담은 AI 설명</li></ul></figcaption>
-<img src="img/seoulguide/semantic.jpg" alt="의미 검색 화면: 숭례문, 반포대교 달빛무지개 분수 등 야경 명소" loading="lazy">
-</figure>
-<figure>
-<figcaption><b>03 데이터에 없는 질문</b><q>강남구 스키장</q><ul><li>비슷한 장소로 대체 추천하지 않음</li><li>"찾지 못했어요" 안내</li><li>서울 밖 지명 · 의미 없는 입력도 같은 방식으로 처리</li></ul></figcaption>
-<img src="img/seoulguide/notfound.jpg" alt="없는 정보 화면: 스키장 관련 장소를 찾지 못했다는 안내" loading="lazy">
-</figure>
-<figure>
-<figcaption><b>04 지하철 길찾기</b><q>중화역에서 숭례문 가려면 어떻게 가?</q><ul><li>1~8호선 최단 경로 계산 (호선 · 환승 · 도보 · 예상 시간)</li><li>지도 경로선 · 출발 / 환승 / 도착 표시</li><li>카카오맵 · 네이버지도 길찾기 링크 · 경로 기반 AI 설명</li></ul></figcaption>
-<img src="img/seoulguide/route.jpg" alt="길찾기 화면: 중화역에서 숭례문까지 약 43분 경로" loading="lazy">
-</figure>
-</div>
-</div>
-</dialog>
 <dialog class="pf-modal" id="modal-motoground" aria-labelledby="modal-motoground-title">
 <div class="pf-modal-head">
 <div><p id="modal-motoground-title" class="pf-modal-title">모토그라운드</p><p class="pf-modal-sub">바이크 커뮤니티 플랫폼 · 개인 프로젝트</p></div>
@@ -3215,6 +3143,77 @@ html.pf-modal-open { overflow: hidden; }
 <li><b>구독과 로컬 LLM으로 비용 부담 없이</b> · Claude Code와 Codex는 사용 중인 구독 계정으로 실행하고, Hermes, LM Studio, Ollama는 내 컴퓨터에서 돌리는 로컬 LLM 사용을 전제로 개발해 API 사용료 없이 운영</li>
 </ul>
 <p class="ac-note">화면의 에이전트, 작업, 비용은 녹화용 데모 데이터입니다.</p>
+</div>
+</dialog>
+<dialog class="pf-modal" id="modal-seoulguide" aria-labelledby="modal-seoulguide-title">
+<div class="pf-modal-head">
+<div><p id="modal-seoulguide-title" class="pf-modal-title">서울시 안내도우미</p><p class="pf-modal-sub">벡터 DB와 챗봇을 활용한 장소 안내 · 개인 프로젝트</p></div>
+<button type="button" class="pf-modal-close" aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button>
+</div>
+<div class="pf-modal-body">
+<dl class="pf-modal-info">
+<dt>기간</dt><dd>2026.12.02 – 2026.12.03 (2일)</dd>
+<dt>역할</dt><dd>데이터 수집·정제 · 검색 설계 · 서버 · 화면 · 성능 비교 실험 (1인)</dd>
+</dl>
+<p class="ac-lede">서울시 공공데이터를 벡터 DB에 담아, 챗봇처럼 물으면 장소와 길을 안내하는 RAG 프로젝트</p>
+
+<p class="pf-modal-label">사용 기술</p>
+<div class="sg-tech"><div style="--c:#185FA5"><small>언어</small><b>Python · JavaScript</b></div><div style="--c:#0F7B4F"><small>서버</small><b>FastAPI</b></div><div style="--c:#6A3FC0"><small>벡터 DB</small><b>Chroma</b></div><div style="--c:#C76A12"><small>임베딩 모델</small><b>multilingual-e5-small</b></div><div style="--c:#B8325E"><small>로컬 LLM</small><b>EXAONE 3.5 7.8B</b></div><div style="--c:#4B5563"><small>데이터 출처</small><b>서울 열린데이터광장 · 서울교통공사</b></div></div>
+
+<p class="pf-modal-label">데이터와 청킹 · 공공데이터 7종을 하나의 장소 목록으로 통합 · 장소 1곳 = 문서 1개</p>
+<div class="sg-stats">
+<div><strong>7종</strong><b>서울시 공공데이터</b><span>문화시설 1,083곳 · 서울미래유산 411곳 · 전통시장 353곳 · 주요 공원 142곳 · 거리·상권 128곳 · 공공도서관 103곳 · 대표 관광 장소 46곳</span></div>
+<div><strong>2,266곳</strong><b>장소 수</b><span>7종 통합 후 장소별 가까운 지하철역·거리 계산<br>지하철: 서울교통공사 1~8호선 241개 역</span></div>
+<div><strong>1곳 = 문서 1개</strong><b>청킹 방식</b><span>짧고 완결된 장소 정보라 분할 없이 사용<br>이름·위치·요금을 문서 앞에 배치</span></div>
+</div>
+
+<p class="pf-modal-label">임베딩 모델 · 다국어 모델(multilingual-e5-small) vs 한국어 전용 모델(ko-sroberta-multitask) · 같은 질문으로 비교</p>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th>항목</th><th class="n">e5-small <span class="sg-tag">선택</span></th><th class="n">ko-sroberta (한국어 전용)</th></tr></thead>
+<tbody>
+<tr><td>검색 순위 점수<small>nDCG@4: 상위 4곳의 정답 수와 순서를 반영한 점수, 100점 만점</small></td><td class="n pick">85.9점</td><td class="n">76.6점</td></tr>
+<tr><td>검색 한 번에 걸리는 시간 (중간값)</td><td class="n pick">9.1ms</td><td class="n">17.6ms</td></tr>
+<tr><td>장소 2,266곳을 저장하는 시간</td><td class="n pick">168초</td><td class="n">195초</td></tr>
+<tr><td>벡터 크기<small>작을수록 메모리 사용 적음</small></td><td class="n pick">384</td><td class="n">768</td></tr>
+<tr><td>한 번에 읽을 수 있는 길이</td><td class="n pick">512토큰</td><td class="n">128토큰</td></tr>
+</tbody>
+</table></div>
+
+<p class="pf-modal-label">검색 방식 비교 · 키워드 검색(BM25) vs 벡터 검색(e5) vs 하이브리드(BM25 + e5) → 벡터 검색 선택</p>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th>방식</th><th>설명</th><th class="n">검색 순위 점수</th><th class="n">검색 시간</th></tr></thead>
+<tbody>
+<tr><td style="white-space:nowrap"><b>BM25</b><small>키워드 검색</small></td><td>단어 기반 검색 · 질문 단어의 출현 빈도와 희소성으로 점수 계산 · 빠르지만 단어가 겹쳐야 검색 가능</td><td class="n">83.3점</td><td class="n">1.3ms</td></tr>
+<tr><td style="white-space:nowrap"><b>e5</b><span class="sg-tag">선택</span><small>벡터 검색</small></td><td>의미 기반 검색(다국어 모델) · 질문과 장소 설명을 벡터로 변환해 뜻의 가까움으로 검색 · 표현이 달라도 검색 가능(예: "조용히 책 읽을 곳")</td><td class="n pick">85.9점</td><td class="n pick">9.1ms</td></tr>
+<tr><td style="white-space:nowrap"><b>하이브리드</b><small>키워드 + 벡터</small></td><td>BM25 + e5 순위 결합 · 두 방식의 장점 결합 · 검색 구조 2개와 순위 결합 규칙 관리 필요</td><td class="n">87.4점</td><td class="n">10.3ms</td></tr>
+</tbody>
+</table></div>
+<div class="sg-why">
+<div><b>키워드 검색(BM25) 대비</b>검색 시간은 더 길지만(9.1ms vs 1.3ms) 의미 기반 검색 · 표현이 달라도 검색 가능</div>
+<div><b>하이브리드 대비</b>검색 시간 더 짧음(9.1ms vs 10.3ms) · 검색 구조 1개로 단순</div>
+</div>
+
+<p class="pf-modal-label">기능 예시 · 실제 서비스 화면 · 로컬 PC에서 실행</p>
+<div class="sg-demo">
+<div class="sg-demo-head"><i>01</i><b>조건 검색</b><span class="sg-q">종로 쪽 무료 박물관, 역에서 가까운 곳</span></div>
+<ul><li>질문에서 자치구 · 카테고리 · 무료 · 역 500m 이내 조건 자동 추출</li><li>조건 칩 · 장소 카드(요금 · 운영시간 · 가까운 역) · 지도 핀</li><li>카드 정보만 근거로 한 AI 설명</li></ul>
+<img src="img/seoulguide/search.jpg" alt="종로 무료 박물관 질문 결과. 조건 칩, 장소 카드, 지도 핀, AI 설명" loading="lazy">
+</div>
+<div class="sg-demo">
+<div class="sg-demo-head"><i>02</i><b>의미 검색</b><span class="sg-q">서울 야경 볼만한 곳</span></div>
+<ul><li>장소명이나 카테고리 없이 뜻으로 검색</li><li>야경 명소 4곳 카드 · 지도 핀</li><li>무료 · 유료 구분까지 담은 AI 설명</li></ul>
+<img src="img/seoulguide/semantic.jpg" alt="서울 야경 볼만한 곳 질문 결과. 야경 명소 카드와 지도" loading="lazy">
+</div>
+<div class="sg-demo">
+<div class="sg-demo-head"><i>03</i><b>데이터에 없는 질문</b><span class="sg-q">강남구 스키장</span></div>
+<ul><li>비슷한 장소로 대체 추천하지 않음</li><li>"찾지 못했어요" 안내</li><li>서울 밖 지명 · 의미 없는 입력도 같은 방식으로 처리</li></ul>
+<img src="img/seoulguide/notfound.jpg" alt="강남구 스키장 질문에 찾지 못했다고 안내하는 화면" loading="lazy">
+</div>
+<div class="sg-demo">
+<div class="sg-demo-head"><i>04</i><b>지하철 길찾기</b><span class="sg-q">중화역에서 숭례문 가려면 어떻게 가?</span></div>
+<ul><li>1~8호선 최단 경로 계산 (호선 · 환승 · 도보 · 예상 시간)</li><li>지도 경로선 · 출발 / 환승 / 도착 표시</li><li>카카오맵 · 네이버지도 길찾기 링크 · 경로 기반 AI 설명</li></ul>
+<img src="img/seoulguide/route.jpg" alt="중화역에서 숭례문 가는 지하철 경로. 호선 배지, 환승, 지도 경로선" loading="lazy">
+</div>
 </div>
 </dialog>
 <dialog class="pf-modal" id="modal-killeve" aria-labelledby="modal-killeve-title">
