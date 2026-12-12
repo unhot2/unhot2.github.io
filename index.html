@@ -2628,6 +2628,8 @@ html.pf-modal-open { overflow: hidden; }
   .pf-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; padding: 0 16px 16px !important; }
   .pf-metrics p:last-child { font-size: 18px !important; }
   .pf-stack { padding: 14px 16px 18px !important; }
+  .pf-stack-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 4px !important; }
+  .pf-stack-grid > div { margin-bottom: 6px; }
   #vis-container div[style*="padding:16px 20px"] { padding: 14px 14px !important; }
   #vis-container p, #vis-container span { word-break: keep-all; }
   .mg-screens { grid-template-columns: minmax(0, 1fr); }
@@ -2669,7 +2671,7 @@ html.pf-modal-open { overflow: hidden; }
 <div class="pf-hero" id="about" style="display:flex;gap:24px;align-items:center;padding:32px 28px 24px">
 <div style="flex:1;min-width:0">
 <p style="margin:0 0 6px;font-size:13px;color:var(--text-accent)">Web Developer · 5년차</p>
-<p style="margin:0 0 10px;font-size:22px;font-weight:500;line-height:1.4">소통과 노력을 바탕으로<br>서비스를 개발하는 개발자, 최윤규입니다</p>
+<p style="margin:0 0 10px;font-size:22px;font-weight:500;line-height:1.4">React와 Java/Spring으로<br>서비스의 처음부터 끝까지 개발합니다</p>
 <p style="margin:0 0 16px;font-size:14px;color:var(--text-secondary);line-height:1.6">영업, 백화점 서비스 등 다양한 사회경험에서 쌓은 소통 경험을 바탕으로 많은 고객사와 요구사항을 조율하고, <br>필요한 기술과 지식들을 배워가며 성공적으로 시스템을 개발·유지보수했습니다</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <a href="https://github.com/unhot2" target="_blank" rel="noopener" style="font-size:13px;padding:6px 12px;border:0.5px solid var(--border-strong);border-radius:var(--radius);color:inherit;text-decoration:none"><i class="ti ti-brand-github" aria-hidden="true"></i> GitHub</a>
@@ -2686,30 +2688,26 @@ html.pf-modal-open { overflow: hidden; }
 <img class="pf-photo" src="img/profile2.jpg" alt="최윤규 프로필 사진" style="width:160px;height:auto;border-radius:12px;flex-shrink:0;border:0.5px solid var(--border)">
 </div>
 <div class="pf-metrics" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;padding:0 28px 24px">
-<div style="background:var(--surface-1);border-radius:var(--radius);padding:12px 14px"><p style="margin:0;font-size:12px;color:var(--text-secondary)">실무 경력</p><p style="margin:0;font-size:22px;font-weight:500">4년 6개월</p></div>
-<div style="background:var(--surface-1);border-radius:var(--radius);padding:12px 14px"><p style="margin:0;font-size:12px;color:var(--text-secondary)">고객사 미팅횟수</p><p style="margin:0;font-size:22px;font-weight:500">10+</p></div>
-<div style="background:var(--surface-1);border-radius:var(--radius);padding:12px 14px"><p style="margin:0;font-size:12px;color:var(--text-secondary)">자격증</p><p style="margin:0;font-size:22px;font-weight:500">11개</p></div>
-<div style="background:var(--surface-1);border-radius:var(--radius);padding:12px 14px"><p style="margin:0;font-size:12px;color:var(--text-secondary)">대기업·금융권 프로젝트</p><p style="margin:0;font-size:22px;font-weight:500">2건</p></div>
+<div style="background:var(--surface-1);border-radius:var(--radius);padding:12px 14px"><p style="margin:0;font-size:12px;color:var(--text-secondary)">웹 개발 경력</p><p style="margin:0;font-size:22px;font-weight:500">4년 6개월</p></div>
+<div style="background:var(--surface-1);border-radius:var(--radius);padding:12px 14px"><p style="margin:0;font-size:12px;color:var(--text-secondary)">실무 프로젝트</p><p style="margin:0;font-size:22px;font-weight:500">10+</p></div>
+<div style="background:var(--surface-1);border-radius:var(--radius);padding:12px 14px"><p style="margin:0;font-size:12px;color:var(--text-secondary)">풀스택</p><p style="margin:0;font-size:22px;font-weight:500">React + Java</p></div>
+<div style="background:var(--surface-1);border-radius:var(--radius);padding:12px 14px"><p style="margin:0;font-size:12px;color:var(--text-secondary)">주요 프로젝트</p><p style="margin:0;font-size:22px;font-weight:500">3개</p></div>
 </div>
 <div class="pf-stack" style="padding:16px 28px 24px;border-top:0.5px solid var(--border)">
-<p style="margin:0 0 10px;font-size:13px;color:var(--text-secondary)"><b>Main stack</b></p>
-<div style="display:flex;gap:6px;flex-wrap:wrap;font-size:12px">
-<span style="background:var(--bg-accent);color:var(--text-accent);padding:4px 10px;border-radius:var(--radius)">RAG</span>
-<span style="background:var(--bg-accent);color:var(--text-accent);padding:4px 10px;border-radius:var(--radius)">Local LLM</span>
-<span style="background:var(--bg-accent);color:var(--text-accent);padding:4px 10px;border-radius:var(--radius)">Java</span>
-<span style="background:var(--bg-accent);color:var(--text-accent);padding:4px 10px;border-radius:var(--radius)">Spring Boot</span>
-<span style="background:var(--bg-accent);color:var(--text-accent);padding:4px 10px;border-radius:var(--radius)">React</span>
-<span style="background:var(--bg-accent);color:var(--text-accent);padding:4px 10px;border-radius:var(--radius)">Classic ASP</span>
-<span style="background:var(--bg-accent);color:var(--text-accent);padding:4px 10px;border-radius:var(--radius)">MSSQL</span>
-<span style="background:var(--bg-accent);color:var(--text-accent);padding:4px 10px;border-radius:var(--radius)">MySQL</span>
-<span style="background:var(--bg-accent);color:var(--text-accent);padding:4px 10px;border-radius:var(--radius)">Oracle</span>
-<span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">TypeScript</span>
-<span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">Go</span>
-<span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">Svelte</span>
-<span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">AngularJS</span>
-<span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">AWS EC2</span>
-<span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">Docker</span>
-<span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">Tomcat</span>
+<p style="margin:0 0 12px;font-size:13px;color:var(--text-secondary)"><b>Tech stack</b></p>
+<div class="pf-stack-grid" style="display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center;font-size:12px">
+<span style="color:var(--text-secondary);font-weight:500;white-space:nowrap">Backend</span>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="background:var(--bg-accent);color:var(--text-accent);padding:4px 10px;border-radius:var(--radius)">Java</span><span style="background:var(--bg-accent);color:var(--text-accent);padding:4px 10px;border-radius:var(--radius)">Spring Boot</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">Classic ASP</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">Go</span></div>
+<span style="color:var(--text-secondary);font-weight:500;white-space:nowrap">Frontend</span>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="background:var(--bg-accent);color:var(--text-accent);padding:4px 10px;border-radius:var(--radius)">React</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">JavaScript</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">TypeScript</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">Svelte</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">AngularJS</span></div>
+<span style="color:var(--text-secondary);font-weight:500;white-space:nowrap">Database</span>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">MySQL</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">MSSQL</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">Oracle</span></div>
+<span style="color:var(--text-secondary);font-weight:500;white-space:nowrap">Infrastructure</span>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">AWS</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">Docker</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">Tomcat</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">IIS</span></div>
+<span style="color:var(--text-secondary);font-weight:500;white-space:nowrap">AI / RAG</span>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">Python</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">FastAPI</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">Chroma</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">Ollama</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">MCP</span></div>
+<span style="color:var(--text-secondary);font-weight:500;white-space:nowrap">Collaboration</span>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">Git</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">GitHub</span><span style="background:var(--surface-1);color:var(--text-secondary);padding:4px 10px;border-radius:var(--radius)">GitLab</span></div>
 </div>
 </div>
 </div>
@@ -2717,88 +2715,37 @@ html.pf-modal-open { overflow: hidden; }
 <div class="pf-section" style="background:var(--surface-1);border-radius:12px;padding:16px;margin-top:16px">
 <p id="experience" style="margin:0 0 10px;font-size:13px;color:var(--text-secondary)"><i class="ti ti-briefcase" style="font-size:16px;vertical-align:-3px;margin-right:6px" aria-hidden="true"></i><b>Experience</b></p>
 <div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:12px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;background:var(--bg-accent);border-radius:12px 12px 0 0;padding:14px 20px;margin:-16px -20px 10px">
-<p style="margin:0;font-size:16px;font-weight:500;color:var(--text-accent)">마인드프로 · 과장 · 웹개발</p>
-<span style="font-size:12px;color:var(--text-accent)">2024.10 – 2026.06</span>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;background:var(--bg-accent);border-radius:12px 12px 0 0;padding:14px 20px;margin:-16px -20px 12px">
+<p style="margin:0;font-size:16px;font-weight:500;color:var(--text-accent)">마인드프로 <span style="opacity:0.5">|</span> 웹 개발</p>
+<span style="font-size:12px;color:var(--text-accent)">2024.10 ~ 2026.06</span>
 </div>
-<p style="margin:2px 0 0;font-size:13px;color:var(--text-secondary)">SI·SM·솔루션</p>
-<div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);font-size:13px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-<p style="margin:0;font-weight:500">└ MindFlow · 문제은행 솔루션</p>
-<span style="font-size:12px;color:var(--text-muted)">2024.10 – 2025.05</span>
+<ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:var(--text-secondary)">
+<li><b style="font-weight:500;color:var(--text-primary)">MindFlow</b>: React 프론트엔드 및 Java 백엔드 개발</li>
+<li><b style="font-weight:500;color:var(--text-primary)">HYBE</b>: React 공통 컴포넌트 개발 및 렌더링 최적화</li>
+<li><b style="font-weight:500;color:var(--text-primary)">KDB산업은행</b>: 금융권 HR 업무 시스템 및 근태 기능 개발</li>
+</ul>
 </div>
-<p style="margin:2px 0 0;color:var(--text-secondary)">학생·교사·수업·관리자 메뉴 전반의 React 프론트엔드와 Java 백엔드 개발</p>
+<div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;background:var(--bg-accent);border-radius:12px 12px 0 0;padding:14px 20px;margin:-16px -20px 12px">
+<p style="margin:0;font-size:16px;font-weight:500;color:var(--text-accent)">이지솔루션 <span style="opacity:0.5">|</span> 웹 개발</p>
+<span style="font-size:12px;color:var(--text-accent)">2022.03 ~ 2024.03</span>
 </div>
-<div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);font-size:13px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-<p style="margin:0;font-weight:500">└ HYBE · 전사 사내 커뮤니티</p>
-<span style="font-size:12px;color:var(--text-muted)">2025.01 – 2025.11</span>
-</div>
-<p style="margin:2px 0 0;color:var(--text-secondary)">프론트엔드 전담, React 공통 컴포넌트 개발·개선, 렌더링 속도 개선과 최적화</p>
-</div>
-<div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);font-size:13px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-<p style="margin:0;font-weight:500">└ KDB산업은행 · 차세대 프로젝트 근태파트</p>
-<span style="font-size:12px;color:var(--text-muted)">2025.12 – 2026.05</span>
-</div>
-<p style="margin:2px 0 0;color:var(--text-secondary)">폐쇄망 환경에서 휴가·유연근무·시간외근무·연차·출장관리, 복리후생(대출금 스케줄) 개발, 결함관리와 사용자·관리자 매뉴얼 작성</p>
-</div>
-</div>
-<div class="pf-print-break" style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:12px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;background:var(--bg-accent);border-radius:12px 12px 0 0;padding:14px 20px;margin:-16px -20px 10px">
-<p style="margin:0;font-size:16px;font-weight:500;color:var(--text-accent)">이지솔루션 · 대리 · 웹개발1팀</p>
-<span style="font-size:12px;color:var(--text-accent)">2022.03 – 2024.03</span>
-</div>
-<p style="margin:2px 0 0;font-size:13px;color:var(--text-secondary)">해외 배송대행·물류 솔루션</p>
-<div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);font-size:13px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-<p style="margin:0;font-weight:500">└ 배송대행·물류 솔루션</p>
-<span style="font-size:12px;color:var(--text-muted)">2022.03 – 2024.03</span>
-</div>
-<p style="margin:2px 0 0;color:var(--text-secondary)">Classic ASP 기반 해외물류 솔루션 추가개발·유지보수, 카카오 알림톡·PG·택배 운송장(CJ·한진·CWAY·스마트패스)·주소정제 API 연동, 타오바오 상품 웹스크래핑, 매니페스트 엑셀·결제시스템 개선</p>
-</div>
-<div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);font-size:13px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-<p style="margin:0;font-weight:500">└ Classic ASP → Java 재구축</p>
-<span style="font-size:12px;color:var(--text-muted)">2022.04 – 2022.10</span>
-</div>
-<p style="margin:2px 0 0;color:var(--text-secondary)">기존 기능을 Spring Boot·Thymeleaf로 재개발, Spring Security 권한과 DB 기본 환경 구성</p>
-</div>
-<div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);font-size:13px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-<p style="margin:0;font-weight:500">└ 외부 프로젝트: 에브리뷰</p>
-<span style="font-size:12px;color:var(--text-muted)">2022.12 – 2023.07</span>
-</div>
-<p style="margin:2px 0 0;color:var(--text-secondary)">OTT 공유 플랫폼 신규 기능 개발, 정산 로직 개선, 회원별 알림톡 연동</p>
-</div>
+<ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:var(--text-secondary)">
+<li><b style="font-weight:500;color:var(--text-primary)">배송대행·물류 솔루션</b>: Classic ASP 기반 추가개발·유지보수 및 외부 API 연동</li>
+<li><b style="font-weight:500;color:var(--text-primary)">ASP → Java 재구축</b>: Spring Boot 기반 기존 기능 재개발 및 권한·DB 환경 구성</li>
+<li><b style="font-weight:500;color:var(--text-primary)">에브리뷰</b>: OTT 공유 플랫폼 신규 기능 및 정산 로직 개발</li>
+</ul>
 </div>
 <div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:16px 20px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;background:var(--bg-accent);border-radius:12px 12px 0 0;padding:14px 20px;margin:-16px -20px 10px">
-<p style="margin:0;font-size:16px;font-weight:500;color:var(--text-accent)">이피피에스 · 사원 · 솔루션사업부 1팀</p>
-<span style="font-size:12px;color:var(--text-accent)">2021.01 – 2021.08</span>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;background:var(--bg-accent);border-radius:12px 12px 0 0;padding:14px 20px;margin:-16px -20px 12px">
+<p style="margin:0;font-size:16px;font-weight:500;color:var(--text-accent)">이피피에스 <span style="opacity:0.5">|</span> 웹 개발</p>
+<span style="font-size:12px;color:var(--text-accent)">2021.01 ~ 2021.08</span>
 </div>
-<p style="margin:2px 0 0;font-size:13px;color:var(--text-secondary)">ERP·SCM 솔루션</p>
-<div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);font-size:13px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-<p style="margin:0;font-weight:500">└ 대동공업 전자구매</p>
-<span style="font-size:12px;color:var(--text-muted)">2021.04 – 2021.08</span>
-</div>
-<p style="margin:2px 0 0;color:var(--text-secondary)">구매요청·발주·입고 검수로 이어지는 전자구매 업무 흐름 분석, 구매·검수 모듈 개선사항 개발, 고객사 DB 환경에 맞춘 쿼리 변환과 데이터 마이그레이션·검증</p>
-</div>
-<div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);font-size:13px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-<p style="margin:0;font-weight:500">└ 사내 ERP 고도화</p>
-<span style="font-size:12px;color:var(--text-muted)">2021.02 – 2021.08</span>
-</div>
-<p style="margin:2px 0 0;color:var(--text-secondary)">업무 모듈별 기능 분석·오류 원인 파악과 테스트, DB 쿼리 변환·데이터 마이그레이션, 근태·구매·검수 개선사항 개발</p>
-</div>
-<div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);font-size:13px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-<p style="margin:0;font-weight:500">└ 사내 홈페이지</p>
-<span style="font-size:12px;color:var(--text-muted)">2021.01 – 2021.02</span>
-</div>
-<p style="margin:2px 0 0;color:var(--text-secondary)">UI 구성과 웹 이미지 작업, 카카오 비즈톡·지도 API 연동</p>
-</div>
+<ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:var(--text-secondary)">
+<li><b style="font-weight:500;color:var(--text-primary)">대동공업 전자구매</b>: 구매·검수 모듈 개발 및 데이터 마이그레이션</li>
+<li><b style="font-weight:500;color:var(--text-primary)">사내 ERP</b>: 근태·구매·검수 기능 고도화</li>
+<li><b style="font-weight:500;color:var(--text-primary)">사내 홈페이지</b>: UI 구성 및 카카오 비즈톡·지도 API 연동</li>
+</ul>
 </div>
 <p id="projects" style="margin:16px 0 10px;font-size:13px;color:var(--text-secondary)"><i class="ti ti-rocket" style="font-size:16px;vertical-align:-3px;margin-right:6px" aria-hidden="true"></i><b>Projects</b></p>
 <p style="margin:0 0 8px;font-size:12px;color:var(--text-muted)">실무 프로젝트</p>
@@ -2881,7 +2828,7 @@ html.pf-modal-open { overflow: hidden; }
 <div style="display:flex;gap:12px;font-size:12px"><a href="http://www.epps.co.kr" target="_blank" rel="noopener" style="color:var(--text-accent);text-decoration:none"><i class="ti ti-external-link" aria-hidden="true"></i> Site</a></div>
 </div></div>
 </div>
-<p style="margin:16px 0 8px;font-size:12px;color:var(--text-muted)">개인·팀 프로젝트</p>
+<p style="margin:16px 0 8px;font-size:12px;color:var(--text-muted)">대표 프로젝트</p>
 <div class="pf-card-open pf-featured" data-modal="modal-seoulguide" role="button" tabindex="0" aria-haspopup="dialog" style="background:var(--surface-2);border:2px solid var(--border-accent);border-radius:12px;overflow:hidden;margin-bottom:12px">
 <img class="pf-featured-img" src="img/seoulguide/home.jpg" alt="서울시 안내도우미 첫 화면. 데이터에 담긴 장소 분류, 질문 입력창, 서울 지도" style="background:#FFFFFF">
 <div class="pf-featured-body">
@@ -2904,18 +2851,17 @@ html.pf-modal-open { overflow: hidden; }
 <div style="display:flex;gap:12px;font-size:12px;color:var(--text-accent)"><span><i class="ti ti-zoom-in" aria-hidden="true"></i> 상세보기</span></div>
 </div>
 </div>
-<div class="pf-card-open pf-featured" data-modal="modal-motoground" role="button" tabindex="0" aria-haspopup="dialog" style="background:var(--surface-2);border:2px solid var(--border-accent);border-radius:12px;overflow:hidden;margin-bottom:12px">
-<img class="pf-featured-img" src="img/motoground/home.png" alt="모토그라운드 메인 화면">
-<div class="pf-featured-body">
-<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px"><span style="font-size:11px;background:var(--bg-accent);color:var(--text-accent);padding:2px 8px;border-radius:var(--radius)">대표 프로젝트</span><span style="font-size:12px;color:var(--text-muted)">개인 · 바이크 커뮤니티 · 2일</span></div>
-<p style="margin:0 0 4px;font-size:18px;font-weight:500">모토그라운드</p>
-<p style="margin:0 0 12px;font-size:13px;color:var(--text-secondary);line-height:1.6">중고 매물부터 정비 기록, 라이딩 장소, 커뮤니티까지 라이더에게 필요한 걸 한 곳에 모은 바이크 플랫폼</p>
-<div class="pf-featured-feats"><span><i class="ti ti-messages" aria-hidden="true"></i> 커뮤니티·댓글·추천</span><span><i class="ti ti-motorbike" aria-hidden="true"></i> 중고 매물·필터 검색</span><span><i class="ti ti-tool" aria-hidden="true"></i> 내 차고·정비 기록</span><span><i class="ti ti-map-pin" aria-hidden="true"></i> 플레이스·카카오맵</span></div>
-<div style="display:flex;gap:4px;flex-wrap:wrap;font-size:11px;margin-bottom:12px"><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Claude Code</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">React 18</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Vite</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Supabase</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">PostgreSQL · RLS</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Kakao Map</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Vercel</span></div>
+<details class="pf-more" style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:12px 20px;margin-top:12px;font-size:13px">
+<summary style="cursor:pointer;color:var(--text-secondary)">추가 프로젝트 3개 · 모토그라운드, KILLEVE, ANGELICA</summary>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0 4px">
+<div class="pf-card-open" data-modal="modal-motoground" role="button" tabindex="0" aria-haspopup="dialog" style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;overflow:hidden">
+<img class="pf-personal-img" src="img/motoground/home.png" alt="모토그라운드 메인 화면" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:left top;background:#FFFFFF;border-bottom:0.5px solid var(--border)">
+<div style="padding:12px 14px">
+<p style="margin:0;font-size:15px;font-weight:500">모토그라운드</p>
+<p style="margin:2px 0 8px;font-size:12px;color:var(--text-secondary)">개인 · 바이크 커뮤니티 · 2일</p>
+<div style="display:flex;gap:4px;flex-wrap:wrap;font-size:11px;margin-bottom:10px"><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">React 18</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Supabase</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Kakao Map</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Vercel</span></div>
 <div style="display:flex;gap:12px;font-size:12px;color:var(--text-accent)"><a href="https://motoground-test.vercel.app/" target="_blank" rel="noopener" style="color:var(--text-accent);text-decoration:none"><i class="ti ti-external-link" aria-hidden="true"></i> Live</a><a href="https://github.com/unhot2/motoground" target="_blank" rel="noopener" style="color:var(--text-accent);text-decoration:none"><i class="ti ti-brand-github" aria-hidden="true"></i> Code</a><span><i class="ti ti-zoom-in" aria-hidden="true"></i> 상세보기</span></div>
-</div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+</div></div>
 <div class="pf-card-open" data-modal="modal-killeve" role="button" tabindex="0" aria-haspopup="dialog" style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;overflow:hidden">
 <img class="pf-personal-img" src="img/killeve.gif" alt="KILLEVE 화면" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#FFFFFF;border-bottom:0.5px solid var(--border)">
 <div style="padding:12px 14px">
@@ -2933,6 +2879,7 @@ html.pf-modal-open { overflow: hidden; }
 <div style="display:flex;gap:12px;font-size:12px;color:var(--text-accent)"><a href="https://github.com/unhot2/Angelica" target="_blank" rel="noopener" style="color:var(--text-accent);text-decoration:none"><i class="ti ti-brand-github" aria-hidden="true"></i> Code</a><span><i class="ti ti-zoom-in" aria-hidden="true"></i> 상세보기</span></div>
 </div></div>
 </div>
+</details>
 <p id="certifications" style="margin:16px 0 10px;font-size:13px;color:var(--text-secondary)"><i class="ti ti-award" style="font-size:16px;vertical-align:-3px;margin-right:6px" aria-hidden="true"></i><b>Certifications</b></p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:12px">
 <div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:12px 14px"><p style="margin:0;font-size:15px;font-weight:500">정보처리기사</p><p style="margin:2px 0 0;font-size:12px;color:var(--text-secondary)">2023.06 · 한국산업인력공단</p></div>
