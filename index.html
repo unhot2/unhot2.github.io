@@ -2498,7 +2498,6 @@ html { scroll-behavior: smooth; }
   #vis-container div[style*="border-radius:12px"]:not(.pf-section) { break-inside: avoid; }
   .pf-print-break, #projects { break-before: page; }
   #vis-container p[id] { break-after: avoid; }
-  .pf-modal { display: none !important; }
 }
 .pf-card-open { cursor: pointer; transition: border-color 0.15s ease; }
 .pf-card-open:hover { border-color: var(--border-stronger) !important; }
@@ -2655,7 +2654,29 @@ html.pf-modal-open { overflow: hidden; }
   #vis-container div[style*="minmax(190px"]:has(img.pf-personal-img) { grid-template-columns: minmax(0, 1fr) !important; }
   #vis-container div[style*="minmax(190px"] div[style*="padding:12px 14px"] { padding: 10px !important; }
   #vis-container div[style*="minmax(190px"] p[style*="font-size:15px"] { font-size: 14px !important; }
-}</style></head><body><svg style="position:absolute;width:0;height:0" aria-hidden="true">
+}
+.pf-print-only { display: none; }
+/* 제출용 PDF: 웹 전용 요소 숨기고 프로젝트 상세를 본문 뒤에 펼침 */
+@media print {
+  .pf-links, .pf-visits, .pf-email-btn, .pf-email-copy, .pf-modal-close, .pf-hint { display: none !important; }
+  .pf-hero a[data-print]::after { content: " · " attr(data-print); color: var(--text-secondary); }
+  .pf-email-pop { position: static; display: inline-flex !important; padding: 6px 12px; font-size: 13px; background: transparent; border: 0.5px solid var(--border-strong); box-shadow: none; }
+  .pf-email-pop::before { display: none; }
+  details > summary { list-style: none; cursor: default; }
+  details > summary::-webkit-details-marker { display: none; }
+  details::details-content { content-visibility: visible; display: block; }
+  .pf-print-only { display: block; }
+  .pf-appendix-title { break-before: page; margin: 0 0 12px; font-size: 18px; font-weight: 500; }
+  .pf-modal { display: block !important; position: static; inset: auto; width: auto; max-height: none; margin: 0 0 16px; overflow: visible; break-before: page; }
+  .pf-appendix-title + .pf-modal { break-before: auto; }
+  .pf-modal-body { overflow: visible; }
+  .pf-modal-strip { flex-wrap: wrap; overflow: visible; }
+  .pf-modal-strip img { height: 120px; }
+  .pf-modal img, .sg-demo, .ac-show > *, .mg-screen { break-inside: avoid; }
+  #modal-killeve .pf-modal-slides, #modal-angelica .pf-modal-slides { display: none; }
+  #modal-killeve .pf-modal-label:has(+ .pf-modal-slides), #modal-angelica .pf-modal-label:has(+ .pf-modal-slides) { display: none; }
+}
+</style></head><body><svg style="position:absolute;width:0;height:0" aria-hidden="true">
     <defs>
       <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -2674,7 +2695,7 @@ html.pf-modal-open { overflow: hidden; }
 <p style="margin:0 0 10px;font-size:22px;font-weight:500;line-height:1.4">React와 Java/Spring으로<br>서비스의 처음부터 끝까지 개발합니다</p>
 <p style="margin:0 0 16px;font-size:14px;color:var(--text-secondary);line-height:1.6">영업, 백화점 서비스 등 다양한 사회경험에서 쌓은 소통 경험을 바탕으로 많은 고객사와 요구사항을 조율하고, <br>필요한 기술과 지식들을 배워가며 성공적으로 시스템을 개발·유지보수했습니다</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
-<a href="https://github.com/unhot2" target="_blank" rel="noopener" style="font-size:13px;padding:6px 12px;border:0.5px solid var(--border-strong);border-radius:var(--radius);color:inherit;text-decoration:none"><i class="ti ti-brand-github" aria-hidden="true"></i> GitHub</a>
+<a href="https://github.com/unhot2" data-print="github.com/unhot2" target="_blank" rel="noopener" style="font-size:13px;padding:6px 12px;border:0.5px solid var(--border-strong);border-radius:var(--radius);color:inherit;text-decoration:none"><i class="ti ti-brand-github" aria-hidden="true"></i> GitHub</a>
 <span class="pf-email">
 <button type="button" class="pf-email-btn" aria-expanded="false" aria-controls="pf-email-pop" style="font-size:13px;padding:6px 12px;border:0.5px solid var(--border-strong);border-radius:var(--radius);color:inherit;background:transparent;cursor:pointer;font-family:inherit;line-height:inherit"><i class="ti ti-mail" aria-hidden="true"></i> Email</button>
 <span class="pf-email-pop" id="pf-email-pop" role="dialog" aria-label="이메일 주소" hidden>
@@ -2682,7 +2703,7 @@ html.pf-modal-open { overflow: hidden; }
 <button type="button" class="pf-email-copy" aria-label="이메일 주소 복사"><i class="ti ti-copy" aria-hidden="true"></i> <span class="pf-email-copy-text">복사</span></button>
 </span>
 </span>
-<a href="https://blog.naver.com/dev_yg" target="_blank" rel="noopener" style="font-size:13px;padding:6px 12px;border:0.5px solid var(--border-strong);border-radius:var(--radius);color:inherit;text-decoration:none"><i class="ti ti-notebook" aria-hidden="true"></i> Blog</a>
+<a href="https://blog.naver.com/dev_yg" data-print="blog.naver.com/dev_yg" target="_blank" rel="noopener" style="font-size:13px;padding:6px 12px;border:0.5px solid var(--border-strong);border-radius:var(--radius);color:inherit;text-decoration:none"><i class="ti ti-notebook" aria-hidden="true"></i> Blog</a>
 </div>
 </div>
 <img class="pf-photo" src="img/profile2.jpg" alt="최윤규 프로필 사진" style="width:160px;height:auto;border-radius:12px;flex-shrink:0;border:0.5px solid var(--border)">
@@ -2837,7 +2858,7 @@ html.pf-modal-open { overflow: hidden; }
 <p style="margin:0 0 12px;font-size:13px;color:var(--text-secondary);line-height:1.6">벡터 DB와 챗봇을 활용한 서울시 공공데이터 기반 장소 안내 프로젝트. 서울시 공공데이터 2,266곳을 질문 하나로 찾고, 로컬 LLM이 카드 정보만 근거로 설명합니다</p>
 <div class="pf-featured-feats"><span><i class="ti ti-search" aria-hidden="true"></i> 의미 기반 벡터 검색</span><span><i class="ti ti-filter" aria-hidden="true"></i> 질문에서 조건 자동 추출</span><span><i class="ti ti-sparkles" aria-hidden="true"></i> 로컬 LLM AI 설명</span><span><i class="ti ti-train" aria-hidden="true"></i> 지하철 길찾기</span></div>
 <div style="display:flex;gap:4px;flex-wrap:wrap;font-size:11px;margin-bottom:12px"><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Claude Code</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Python</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">FastAPI</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Chroma</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">multilingual-e5</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">EXAONE 3.5</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Ollama</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Leaflet</span></div>
-<div style="display:flex;gap:12px;font-size:12px;color:var(--text-accent)"><a href="http://seoulguide.kro.kr" target="_blank" rel="noopener" style="color:var(--text-accent);text-decoration:none"><i class="ti ti-external-link" aria-hidden="true"></i> Live</a><a href="https://github.com/unhot2/seoulguide" target="_blank" rel="noopener" style="color:var(--text-accent);text-decoration:none"><i class="ti ti-brand-github" aria-hidden="true"></i> Code</a><span><i class="ti ti-zoom-in" aria-hidden="true"></i> 상세보기</span></div>
+<div style="display:flex;gap:12px;font-size:12px;color:var(--text-accent)"><a href="http://seoulguide.kro.kr" target="_blank" rel="noopener" style="color:var(--text-accent);text-decoration:none"><i class="ti ti-external-link" aria-hidden="true"></i> Live</a><a href="https://github.com/unhot2/seoulguide" target="_blank" rel="noopener" style="color:var(--text-accent);text-decoration:none"><i class="ti ti-brand-github" aria-hidden="true"></i> Code</a><span class="pf-hint"><i class="ti ti-zoom-in" aria-hidden="true"></i> 상세보기</span></div>
 </div>
 </div>
 <div class="pf-card-open pf-featured" data-modal="modal-agentcrew" role="button" tabindex="0" aria-haspopup="dialog" style="background:var(--surface-2);border:2px solid var(--border-accent);border-radius:12px;overflow:hidden;margin-bottom:12px">
@@ -2848,7 +2869,7 @@ html.pf-modal-open { overflow: hidden; }
 <p style="margin:0 0 12px;font-size:13px;color:var(--text-secondary);line-height:1.6">AI 코딩 에이전트를 회사 조직처럼 굴리는 로컬 대시보드. 대표에게 목표를 주면 팀원에게 일을 나눠 맡기고, 결과를 모아 결재 보고서로 올립니다</p>
 <div class="pf-featured-feats"><span><i class="ti ti-hierarchy-2" aria-hidden="true"></i> 조직도·하위 작업 위임</span><span><i class="ti ti-plug" aria-hidden="true"></i> 에이전트 어댑터 5종</span><span><i class="ti ti-building" aria-hidden="true"></i> 실시간 픽셀 오피스</span><span><i class="ti ti-file-certificate" aria-hidden="true"></i> 승인·결재 보고서</span></div>
 <div style="display:flex;gap:4px;flex-wrap:wrap;font-size:11px;margin-bottom:12px"><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Claude Code</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">React 19</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">TypeScript</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Vite</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Node.js</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">MCP</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Canvas 2D</span></div>
-<div style="display:flex;gap:12px;font-size:12px;color:var(--text-accent)"><span><i class="ti ti-zoom-in" aria-hidden="true"></i> 상세보기</span></div>
+<div style="display:flex;gap:12px;font-size:12px;color:var(--text-accent)"><span class="pf-hint"><i class="ti ti-zoom-in" aria-hidden="true"></i> 상세보기</span></div>
 </div>
 </div>
 <details class="pf-more" style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:12px 20px;margin-top:12px;font-size:13px">
@@ -2860,7 +2881,7 @@ html.pf-modal-open { overflow: hidden; }
 <p style="margin:0;font-size:15px;font-weight:500">모토그라운드</p>
 <p style="margin:2px 0 8px;font-size:12px;color:var(--text-secondary)">개인 · 바이크 커뮤니티 · 2일</p>
 <div style="display:flex;gap:4px;flex-wrap:wrap;font-size:11px;margin-bottom:10px"><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">React 18</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Supabase</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Kakao Map</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Vercel</span></div>
-<div style="display:flex;gap:12px;font-size:12px;color:var(--text-accent)"><a href="https://motoground-test.vercel.app/" target="_blank" rel="noopener" style="color:var(--text-accent);text-decoration:none"><i class="ti ti-external-link" aria-hidden="true"></i> Live</a><a href="https://github.com/unhot2/motoground" target="_blank" rel="noopener" style="color:var(--text-accent);text-decoration:none"><i class="ti ti-brand-github" aria-hidden="true"></i> Code</a><span><i class="ti ti-zoom-in" aria-hidden="true"></i> 상세보기</span></div>
+<div style="display:flex;gap:12px;font-size:12px;color:var(--text-accent)"><a href="https://motoground-test.vercel.app/" target="_blank" rel="noopener" style="color:var(--text-accent);text-decoration:none"><i class="ti ti-external-link" aria-hidden="true"></i> Live</a><a href="https://github.com/unhot2/motoground" target="_blank" rel="noopener" style="color:var(--text-accent);text-decoration:none"><i class="ti ti-brand-github" aria-hidden="true"></i> Code</a><span class="pf-hint"><i class="ti ti-zoom-in" aria-hidden="true"></i> 상세보기</span></div>
 </div></div>
 <div class="pf-card-open" data-modal="modal-killeve" role="button" tabindex="0" aria-haspopup="dialog" style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;overflow:hidden">
 <img class="pf-personal-img" src="img/killeve.gif" alt="KILLEVE 화면" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#FFFFFF;border-bottom:0.5px solid var(--border)">
@@ -2868,7 +2889,7 @@ html.pf-modal-open { overflow: hidden; }
 <p style="margin:0;font-size:15px;font-weight:500">KILLEVE</p>
 <p style="margin:2px 0 8px;font-size:12px;color:var(--text-secondary)">개인 · 남성복 쇼핑몰 · 51일</p>
 <div style="display:flex;gap:4px;flex-wrap:wrap;font-size:11px;margin-bottom:10px"><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Spring Boot</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">OAuth2</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">KakaoPay</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">AWS EC2</span></div>
-<div style="display:flex;gap:12px;font-size:12px;color:var(--text-accent)"><a href="https://github.com/unhot2/KIllEVE" target="_blank" rel="noopener" style="color:var(--text-accent);text-decoration:none"><i class="ti ti-brand-github" aria-hidden="true"></i> Code</a><span><i class="ti ti-zoom-in" aria-hidden="true"></i> 상세보기</span></div>
+<div style="display:flex;gap:12px;font-size:12px;color:var(--text-accent)"><a href="https://github.com/unhot2/KIllEVE" target="_blank" rel="noopener" style="color:var(--text-accent);text-decoration:none"><i class="ti ti-brand-github" aria-hidden="true"></i> Code</a><span class="pf-hint"><i class="ti ti-zoom-in" aria-hidden="true"></i> 상세보기</span></div>
 </div></div>
 <div class="pf-card-open" data-modal="modal-angelica" role="button" tabindex="0" aria-haspopup="dialog" style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;overflow:hidden">
 <img class="pf-personal-img" src="img/angelica.jpg" alt="ANGELICA 화면" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#FFFFFF;border-bottom:0.5px solid var(--border)">
@@ -2876,7 +2897,7 @@ html.pf-modal-open { overflow: hidden; }
 <p style="margin:0;font-size:15px;font-weight:500">ANGELICA</p>
 <p style="margin:2px 0 8px;font-size:12px;color:var(--text-secondary)">팀장 · 5인 · 쇼핑몰 · 41일</p>
 <div style="display:flex;gap:4px;flex-wrap:wrap;font-size:11px;margin-bottom:10px"><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Spring</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">Oracle</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">MyBatis</span><span style="background:var(--surface-1);padding:2px 8px;border-radius:var(--radius)">AJAX</span></div>
-<div style="display:flex;gap:12px;font-size:12px;color:var(--text-accent)"><a href="https://github.com/unhot2/Angelica" target="_blank" rel="noopener" style="color:var(--text-accent);text-decoration:none"><i class="ti ti-brand-github" aria-hidden="true"></i> Code</a><span><i class="ti ti-zoom-in" aria-hidden="true"></i> 상세보기</span></div>
+<div style="display:flex;gap:12px;font-size:12px;color:var(--text-accent)"><a href="https://github.com/unhot2/Angelica" target="_blank" rel="noopener" style="color:var(--text-accent);text-decoration:none"><i class="ti ti-brand-github" aria-hidden="true"></i> Code</a><span class="pf-hint"><i class="ti ti-zoom-in" aria-hidden="true"></i> 상세보기</span></div>
 </div></div>
 </div>
 </details>
@@ -2906,60 +2927,76 @@ html.pf-modal-open { overflow: hidden; }
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding:8px 0;border-top:0.5px solid var(--border)"><div><p style="margin:0;font-weight:500">학점은행제</p><p style="margin:0;color:var(--text-secondary)">경영학 학사 · 학점 3.71/4.5</p></div><span style="font-size:12px;color:var(--text-muted)">2010.12 – 2015.02</span></div>
 </div>
 </div>
-<dialog class="pf-modal" id="modal-motoground" aria-labelledby="modal-motoground-title">
+<p class="pf-print-only pf-appendix-title">프로젝트 상세</p>
+<dialog class="pf-modal" id="modal-seoulguide" aria-labelledby="modal-seoulguide-title">
 <div class="pf-modal-head">
-<div><p id="modal-motoground-title" class="pf-modal-title">모토그라운드</p><p class="pf-modal-sub">바이크 커뮤니티 플랫폼 · 개인 프로젝트</p></div>
+<div><p id="modal-seoulguide-title" class="pf-modal-title">서울시 안내도우미</p><p class="pf-modal-sub">벡터 DB와 챗봇을 활용한 장소 안내 · 개인 프로젝트</p></div>
 <button type="button" class="pf-modal-close" aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button>
 </div>
 <div class="pf-modal-body">
 <dl class="pf-modal-info">
-<dt>기간</dt><dd>2026.10 (2일)</dd>
-<dt>링크</dt><dd><a href="https://motoground-test.vercel.app/" target="_blank" rel="noopener" style="color:var(--text-accent)">motoground-test.vercel.app</a> · <a href="https://github.com/unhot2/motoground" target="_blank" rel="noopener" style="color:var(--text-accent)">GitHub</a></dd>
-<dt>역할</dt><dd>기획 · 디자인 · 프론트엔드 · DB 설계 · 배포 (1인)</dd>
-<dt>기능</dt><dd>커뮤니티(게시판 6종·댓글·추천·공유), 중고 매물(7종 필터·찜·판매자 연락처), 용품 거래, 모델 탐색, 플레이스(카카오맵·내 주변·후기), 내 차고(소모품 상태·정비·비용 기록), 회원가입·프로필</dd>
-<dt>사용기술</dt><dd>Claude Code, React 18, React Router, Vite, Supabase(PostgreSQL·Auth·Storage), Kakao Map·공유 API, Vercel</dd>
+<dt>기간</dt><dd>2026.12.02 – 2026.12.03 (2일)</dd>
+<dt>링크</dt><dd><a href="http://seoulguide.kro.kr" target="_blank" rel="noopener" style="color:var(--text-accent)">Live</a> · <a href="https://github.com/unhot2/seoulguide" target="_blank" rel="noopener" style="color:var(--text-accent)">GitHub</a></dd>
+<dt>역할</dt><dd>데이터 수집·정제 · 검색 설계 · 서버 · 화면 · 성능 비교 실험 (1인)</dd>
 </dl>
-<p class="ac-lede">중고 매물을 찾고, 내 바이크 정비 기록을 남기고, 라이더 카페나 정비소를 지도에서 찾고, 다른 라이더와 이야기하는 일을 한 사이트에서 할 수 있게 만든 바이크 플랫폼입니다.</p>
+<p class="ac-lede">서울시 공공데이터를 벡터 DB에 담아, 챗봇처럼 물으면 장소와 길을 안내하는 RAG 프로젝트</p>
 
-<p class="pf-modal-label">구현 포인트</p>
-<ul class="pf-modal-points">
-<li><b>권한은 DB에서 직접 관리</b> · 글은 누구나 읽을 수 있지만 쓰기·수정·삭제는 작성자 본인만 가능하도록 DB 보안 정책(RLS)으로 막음</li>
-<li><b>숫자는 자동으로 계산</b> · 조회수, 댓글 수, 추천 수, 찜 수, 후기 별점은 DB가 알아서 계산하고, 회원이 값을 직접 바꿀 수 없게 막음</li>
-<li><b>카카오 지도·공유 연동</b> · 플레이스는 카카오맵으로 위치를 보여 주고 내 주변 가까운 순 정렬과 길찾기를 지원. 게시글·매물은 카카오톡 공유 지원</li>
-<li><b>회원 기능 전체 구현</b> · 회원가입, 로그인, 비밀번호 재설정, 프로필 수정, 회원 탈퇴까지 구현하고, 사진은 회원별 폴더에만 올릴 수 있게 구성</li>
-<li><b>반응형 모바일 적용</b> · PC와 모바일 화면 크기에 맞춰 레이아웃이 바뀌고, 모바일에서는 하단 탭바로 주요 메뉴를 바로 이동</li>
-</ul>
+<p class="pf-modal-label">사용 기술</p>
+<div class="sg-tech"><div style="--c:#185FA5"><small>언어</small><b>Python · JavaScript</b></div><div style="--c:#0F7B4F"><small>서버</small><b>FastAPI</b></div><div style="--c:#6A3FC0"><small>벡터 DB</small><b>Chroma</b></div><div style="--c:#C76A12"><small>임베딩 모델</small><b>multilingual-e5-small</b></div><div style="--c:#B8325E"><small>로컬 LLM</small><b>EXAONE 3.5 7.8B</b></div><div style="--c:#4B5563"><small>데이터 출처</small><b>서울 열린데이터광장 · 서울교통공사</b></div></div>
 
-<p class="pf-modal-label">화면</p>
-<div class="mg-screens">
-<figure class="mg-screen">
-<img src="img/motoground/home.png" alt="모토그라운드 메인 화면" loading="lazy">
-<figcaption><b>메인</b><span>바이크 검색과 인기 검색어, 각 메뉴로 바로 가는 첫 화면</span></figcaption>
-</figure>
-<figure class="mg-screen">
-<img src="img/motoground/community.png" alt="모토그라운드 커뮤니티 화면" loading="lazy">
-<figcaption><b>커뮤니티</b><span>공지, 자유게시판, 투어 후기, 정비 Q&amp;A, 모임·번개, 용품 리뷰 6개 게시판. 댓글·답글, 추천, 공유</span></figcaption>
-</figure>
-<figure class="mg-screen">
-<img src="img/motoground/market.png" alt="모토그라운드 중고 매물 목록 화면" loading="lazy">
-<figcaption><b>중고 매물</b><span>장르·제조사·지역·가격·배기량·연식·주행거리 7가지 필터와 정렬로 매물 검색</span></figcaption>
-</figure>
-<figure class="mg-screen">
-<img src="img/motoground/market-detail.jpg" alt="모토그라운드 중고 매물 상세 화면" loading="lazy">
-<figcaption><b>매물 상세</b><span>사진 넘겨 보기, 가격·지역, 찜과 공유. 판매자 연락처는 로그인한 회원에게만 공개하고 안전거래 체크리스트 제공</span></figcaption>
-</figure>
-<figure class="mg-screen">
-<img src="img/motoground/explore.png" alt="모토그라운드 모델 탐색 화면" loading="lazy">
-<figcaption><b>모델 탐색</b><span>멋진·편한·여행·클래식 중 원하는 라이딩 성향을 고르면 어울리는 기종을 추천</span></figcaption>
-</figure>
-<figure class="mg-screen">
-<img src="img/motoground/place.png" alt="모토그라운드 플레이스 화면" loading="lazy">
-<figcaption><b>플레이스</b><span>라이더 카페, 정비소, 바이크 주차 등을 카카오맵과 목록으로 함께 보고, 분류·지역·내 주변으로 찾기</span></figcaption>
-</figure>
-<figure class="mg-screen">
-<img src="img/motoground/goods.jpg" alt="모토그라운드 용품 화면" loading="lazy">
-<figcaption><b>용품</b><span>헬멧, 재킷, 글러브 등 라이더가 올린 용품을 종류·상태·지역별로 비교</span></figcaption>
-</figure>
+<p class="pf-modal-label">데이터와 청킹 · 공공데이터 7종을 하나의 장소 목록으로 통합 · 장소 1곳 = 문서 1개</p>
+<div class="sg-stats">
+<div><strong>7종</strong><b>서울시 공공데이터</b><span>문화시설 1,083곳 · 서울미래유산 411곳 · 전통시장 353곳 · 주요 공원 142곳 · 거리·상권 128곳 · 공공도서관 103곳 · 대표 관광 장소 46곳</span></div>
+<div><strong>2,266곳</strong><b>장소 수</b><span>7종 통합 후 장소별 가까운 지하철역·거리 계산<br>지하철: 서울교통공사 1~8호선 241개 역</span></div>
+<div><strong>1곳 = 문서 1개</strong><b>청킹 방식</b><span>짧고 완결된 장소 정보라 분할 없이 사용<br>이름·위치·요금을 문서 앞에 배치</span></div>
+</div>
+
+<p class="pf-modal-label">임베딩 모델 · 다국어 모델(multilingual-e5-small) vs 한국어 전용 모델(ko-sroberta-multitask) · 같은 질문으로 비교</p>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th>항목</th><th class="n">e5-small <span class="sg-tag">선택</span></th><th class="n">ko-sroberta (한국어 전용)</th></tr></thead>
+<tbody>
+<tr><td>검색 순위 점수<small>nDCG@4: 상위 4곳의 정답 수와 순서를 반영한 점수, 100점 만점</small></td><td class="n pick">85.9점</td><td class="n">76.6점</td></tr>
+<tr><td>검색 한 번에 걸리는 시간 (중간값)</td><td class="n pick">9.1ms</td><td class="n">17.6ms</td></tr>
+<tr><td>장소 2,266곳을 저장하는 시간</td><td class="n pick">168초</td><td class="n">195초</td></tr>
+<tr><td>벡터 크기<small>작을수록 메모리 사용 적음</small></td><td class="n pick">384</td><td class="n">768</td></tr>
+<tr><td>한 번에 읽을 수 있는 길이</td><td class="n pick">512토큰</td><td class="n">128토큰</td></tr>
+</tbody>
+</table></div>
+
+<p class="pf-modal-label">검색 방식 비교 · 키워드 검색(BM25) vs 벡터 검색(e5) vs 하이브리드(BM25 + e5) → 벡터 검색 선택</p>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th>방식</th><th>설명</th><th class="n">검색 순위 점수</th><th class="n">검색 시간</th></tr></thead>
+<tbody>
+<tr><td style="white-space:nowrap"><b>BM25</b><small>키워드 검색</small></td><td>단어 기반 검색 · 질문 단어의 출현 빈도와 희소성으로 점수 계산 · 빠르지만 단어가 겹쳐야 검색 가능</td><td class="n">83.3점</td><td class="n">1.3ms</td></tr>
+<tr><td style="white-space:nowrap"><b>e5</b><span class="sg-tag">선택</span><small>벡터 검색</small></td><td>의미 기반 검색(다국어 모델) · 질문과 장소 설명을 벡터로 변환해 뜻의 가까움으로 검색 · 표현이 달라도 검색 가능(예: "조용히 책 읽을 곳")</td><td class="n pick">85.9점</td><td class="n pick">9.1ms</td></tr>
+<tr><td style="white-space:nowrap"><b>하이브리드</b><small>키워드 + 벡터</small></td><td>BM25 + e5 순위 결합 · 두 방식의 장점 결합 · 검색 구조 2개와 순위 결합 규칙 관리 필요</td><td class="n">87.4점</td><td class="n">10.3ms</td></tr>
+</tbody>
+</table></div>
+<div class="sg-why">
+<div><b>키워드 검색(BM25) 대비</b>검색 시간은 더 길지만(9.1ms vs 1.3ms) 의미 기반 검색 · 표현이 달라도 검색 가능</div>
+<div><b>하이브리드 대비</b>검색 시간 더 짧음(9.1ms vs 10.3ms) · 검색 구조 1개로 단순</div>
+</div>
+
+<p class="pf-modal-label">기능 예시 · 실제 서비스 화면 · 로컬 PC에서 실행</p>
+<div class="sg-demo">
+<div class="sg-demo-head"><i>01</i><b>조건 검색</b><span class="sg-q">종로 쪽 무료 박물관, 역에서 가까운 곳</span></div>
+<ul><li>질문에서 자치구 · 카테고리 · 무료 · 역 500m 이내 조건 자동 추출</li><li>조건 칩 · 장소 카드(요금 · 운영시간 · 가까운 역) · 지도 핀</li><li>카드 정보만 근거로 한 AI 설명</li></ul>
+<img src="img/seoulguide/search.jpg" alt="종로 무료 박물관 질문 결과. 조건 칩, 장소 카드, 지도 핀, AI 설명" loading="lazy">
+</div>
+<div class="sg-demo">
+<div class="sg-demo-head"><i>02</i><b>의미 검색</b><span class="sg-q">서울 야경 볼만한 곳</span></div>
+<ul><li>장소명이나 카테고리 없이 뜻으로 검색</li><li>야경 명소 4곳 카드 · 지도 핀</li><li>무료 · 유료 구분까지 담은 AI 설명</li></ul>
+<img src="img/seoulguide/semantic.jpg" alt="서울 야경 볼만한 곳 질문 결과. 야경 명소 카드와 지도" loading="lazy">
+</div>
+<div class="sg-demo">
+<div class="sg-demo-head"><i>03</i><b>데이터에 없는 질문</b><span class="sg-q">강남구 스키장</span></div>
+<ul><li>비슷한 장소로 대체 추천하지 않음</li><li>"찾지 못했어요" 안내</li><li>서울 밖 지명 · 의미 없는 입력도 같은 방식으로 처리</li></ul>
+<img src="img/seoulguide/notfound.jpg" alt="강남구 스키장 질문에 찾지 못했다고 안내하는 화면" loading="lazy">
+</div>
+<div class="sg-demo">
+<div class="sg-demo-head"><i>04</i><b>지하철 길찾기</b><span class="sg-q">중화역에서 숭례문 가려면 어떻게 가?</span></div>
+<ul><li>1~8호선 최단 경로 계산 (호선 · 환승 · 도보 · 예상 시간)</li><li>지도 경로선 · 출발 / 환승 / 도착 표시</li><li>카카오맵 · 네이버지도 길찾기 링크 · 경로 기반 AI 설명</li></ul>
+<img src="img/seoulguide/route.jpg" alt="중화역에서 숭례문 가는 지하철 경로. 호선 배지, 환승, 지도 경로선" loading="lazy">
 </div>
 </div>
 </dialog>
@@ -3095,75 +3132,60 @@ html.pf-modal-open { overflow: hidden; }
 <p class="ac-note">화면의 에이전트, 작업, 비용은 녹화용 데모 데이터입니다.</p>
 </div>
 </dialog>
-<dialog class="pf-modal" id="modal-seoulguide" aria-labelledby="modal-seoulguide-title">
+<dialog class="pf-modal" id="modal-motoground" aria-labelledby="modal-motoground-title">
 <div class="pf-modal-head">
-<div><p id="modal-seoulguide-title" class="pf-modal-title">서울시 안내도우미</p><p class="pf-modal-sub">벡터 DB와 챗봇을 활용한 장소 안내 · 개인 프로젝트</p></div>
+<div><p id="modal-motoground-title" class="pf-modal-title">모토그라운드</p><p class="pf-modal-sub">바이크 커뮤니티 플랫폼 · 개인 프로젝트</p></div>
 <button type="button" class="pf-modal-close" aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button>
 </div>
 <div class="pf-modal-body">
 <dl class="pf-modal-info">
-<dt>기간</dt><dd>2026.12.02 – 2026.12.03 (2일)</dd>
-<dt>링크</dt><dd><a href="http://seoulguide.kro.kr" target="_blank" rel="noopener" style="color:var(--text-accent)">Live</a> · <a href="https://github.com/unhot2/seoulguide" target="_blank" rel="noopener" style="color:var(--text-accent)">GitHub</a></dd>
-<dt>역할</dt><dd>데이터 수집·정제 · 검색 설계 · 서버 · 화면 · 성능 비교 실험 (1인)</dd>
+<dt>기간</dt><dd>2026.10 (2일)</dd>
+<dt>링크</dt><dd><a href="https://motoground-test.vercel.app/" target="_blank" rel="noopener" style="color:var(--text-accent)">motoground-test.vercel.app</a> · <a href="https://github.com/unhot2/motoground" target="_blank" rel="noopener" style="color:var(--text-accent)">GitHub</a></dd>
+<dt>역할</dt><dd>기획 · 디자인 · 프론트엔드 · DB 설계 · 배포 (1인)</dd>
+<dt>기능</dt><dd>커뮤니티(게시판 6종·댓글·추천·공유), 중고 매물(7종 필터·찜·판매자 연락처), 용품 거래, 모델 탐색, 플레이스(카카오맵·내 주변·후기), 내 차고(소모품 상태·정비·비용 기록), 회원가입·프로필</dd>
+<dt>사용기술</dt><dd>Claude Code, React 18, React Router, Vite, Supabase(PostgreSQL·Auth·Storage), Kakao Map·공유 API, Vercel</dd>
 </dl>
-<p class="ac-lede">서울시 공공데이터를 벡터 DB에 담아, 챗봇처럼 물으면 장소와 길을 안내하는 RAG 프로젝트</p>
+<p class="ac-lede">중고 매물을 찾고, 내 바이크 정비 기록을 남기고, 라이더 카페나 정비소를 지도에서 찾고, 다른 라이더와 이야기하는 일을 한 사이트에서 할 수 있게 만든 바이크 플랫폼입니다.</p>
 
-<p class="pf-modal-label">사용 기술</p>
-<div class="sg-tech"><div style="--c:#185FA5"><small>언어</small><b>Python · JavaScript</b></div><div style="--c:#0F7B4F"><small>서버</small><b>FastAPI</b></div><div style="--c:#6A3FC0"><small>벡터 DB</small><b>Chroma</b></div><div style="--c:#C76A12"><small>임베딩 모델</small><b>multilingual-e5-small</b></div><div style="--c:#B8325E"><small>로컬 LLM</small><b>EXAONE 3.5 7.8B</b></div><div style="--c:#4B5563"><small>데이터 출처</small><b>서울 열린데이터광장 · 서울교통공사</b></div></div>
+<p class="pf-modal-label">구현 포인트</p>
+<ul class="pf-modal-points">
+<li><b>권한은 DB에서 직접 관리</b> · 글은 누구나 읽을 수 있지만 쓰기·수정·삭제는 작성자 본인만 가능하도록 DB 보안 정책(RLS)으로 막음</li>
+<li><b>숫자는 자동으로 계산</b> · 조회수, 댓글 수, 추천 수, 찜 수, 후기 별점은 DB가 알아서 계산하고, 회원이 값을 직접 바꿀 수 없게 막음</li>
+<li><b>카카오 지도·공유 연동</b> · 플레이스는 카카오맵으로 위치를 보여 주고 내 주변 가까운 순 정렬과 길찾기를 지원. 게시글·매물은 카카오톡 공유 지원</li>
+<li><b>회원 기능 전체 구현</b> · 회원가입, 로그인, 비밀번호 재설정, 프로필 수정, 회원 탈퇴까지 구현하고, 사진은 회원별 폴더에만 올릴 수 있게 구성</li>
+<li><b>반응형 모바일 적용</b> · PC와 모바일 화면 크기에 맞춰 레이아웃이 바뀌고, 모바일에서는 하단 탭바로 주요 메뉴를 바로 이동</li>
+</ul>
 
-<p class="pf-modal-label">데이터와 청킹 · 공공데이터 7종을 하나의 장소 목록으로 통합 · 장소 1곳 = 문서 1개</p>
-<div class="sg-stats">
-<div><strong>7종</strong><b>서울시 공공데이터</b><span>문화시설 1,083곳 · 서울미래유산 411곳 · 전통시장 353곳 · 주요 공원 142곳 · 거리·상권 128곳 · 공공도서관 103곳 · 대표 관광 장소 46곳</span></div>
-<div><strong>2,266곳</strong><b>장소 수</b><span>7종 통합 후 장소별 가까운 지하철역·거리 계산<br>지하철: 서울교통공사 1~8호선 241개 역</span></div>
-<div><strong>1곳 = 문서 1개</strong><b>청킹 방식</b><span>짧고 완결된 장소 정보라 분할 없이 사용<br>이름·위치·요금을 문서 앞에 배치</span></div>
-</div>
-
-<p class="pf-modal-label">임베딩 모델 · 다국어 모델(multilingual-e5-small) vs 한국어 전용 모델(ko-sroberta-multitask) · 같은 질문으로 비교</p>
-<div class="sg-table-wrap"><table class="sg-table">
-<thead><tr><th>항목</th><th class="n">e5-small <span class="sg-tag">선택</span></th><th class="n">ko-sroberta (한국어 전용)</th></tr></thead>
-<tbody>
-<tr><td>검색 순위 점수<small>nDCG@4: 상위 4곳의 정답 수와 순서를 반영한 점수, 100점 만점</small></td><td class="n pick">85.9점</td><td class="n">76.6점</td></tr>
-<tr><td>검색 한 번에 걸리는 시간 (중간값)</td><td class="n pick">9.1ms</td><td class="n">17.6ms</td></tr>
-<tr><td>장소 2,266곳을 저장하는 시간</td><td class="n pick">168초</td><td class="n">195초</td></tr>
-<tr><td>벡터 크기<small>작을수록 메모리 사용 적음</small></td><td class="n pick">384</td><td class="n">768</td></tr>
-<tr><td>한 번에 읽을 수 있는 길이</td><td class="n pick">512토큰</td><td class="n">128토큰</td></tr>
-</tbody>
-</table></div>
-
-<p class="pf-modal-label">검색 방식 비교 · 키워드 검색(BM25) vs 벡터 검색(e5) vs 하이브리드(BM25 + e5) → 벡터 검색 선택</p>
-<div class="sg-table-wrap"><table class="sg-table">
-<thead><tr><th>방식</th><th>설명</th><th class="n">검색 순위 점수</th><th class="n">검색 시간</th></tr></thead>
-<tbody>
-<tr><td style="white-space:nowrap"><b>BM25</b><small>키워드 검색</small></td><td>단어 기반 검색 · 질문 단어의 출현 빈도와 희소성으로 점수 계산 · 빠르지만 단어가 겹쳐야 검색 가능</td><td class="n">83.3점</td><td class="n">1.3ms</td></tr>
-<tr><td style="white-space:nowrap"><b>e5</b><span class="sg-tag">선택</span><small>벡터 검색</small></td><td>의미 기반 검색(다국어 모델) · 질문과 장소 설명을 벡터로 변환해 뜻의 가까움으로 검색 · 표현이 달라도 검색 가능(예: "조용히 책 읽을 곳")</td><td class="n pick">85.9점</td><td class="n pick">9.1ms</td></tr>
-<tr><td style="white-space:nowrap"><b>하이브리드</b><small>키워드 + 벡터</small></td><td>BM25 + e5 순위 결합 · 두 방식의 장점 결합 · 검색 구조 2개와 순위 결합 규칙 관리 필요</td><td class="n">87.4점</td><td class="n">10.3ms</td></tr>
-</tbody>
-</table></div>
-<div class="sg-why">
-<div><b>키워드 검색(BM25) 대비</b>검색 시간은 더 길지만(9.1ms vs 1.3ms) 의미 기반 검색 · 표현이 달라도 검색 가능</div>
-<div><b>하이브리드 대비</b>검색 시간 더 짧음(9.1ms vs 10.3ms) · 검색 구조 1개로 단순</div>
-</div>
-
-<p class="pf-modal-label">기능 예시 · 실제 서비스 화면 · 로컬 PC에서 실행</p>
-<div class="sg-demo">
-<div class="sg-demo-head"><i>01</i><b>조건 검색</b><span class="sg-q">종로 쪽 무료 박물관, 역에서 가까운 곳</span></div>
-<ul><li>질문에서 자치구 · 카테고리 · 무료 · 역 500m 이내 조건 자동 추출</li><li>조건 칩 · 장소 카드(요금 · 운영시간 · 가까운 역) · 지도 핀</li><li>카드 정보만 근거로 한 AI 설명</li></ul>
-<img src="img/seoulguide/search.jpg" alt="종로 무료 박물관 질문 결과. 조건 칩, 장소 카드, 지도 핀, AI 설명" loading="lazy">
-</div>
-<div class="sg-demo">
-<div class="sg-demo-head"><i>02</i><b>의미 검색</b><span class="sg-q">서울 야경 볼만한 곳</span></div>
-<ul><li>장소명이나 카테고리 없이 뜻으로 검색</li><li>야경 명소 4곳 카드 · 지도 핀</li><li>무료 · 유료 구분까지 담은 AI 설명</li></ul>
-<img src="img/seoulguide/semantic.jpg" alt="서울 야경 볼만한 곳 질문 결과. 야경 명소 카드와 지도" loading="lazy">
-</div>
-<div class="sg-demo">
-<div class="sg-demo-head"><i>03</i><b>데이터에 없는 질문</b><span class="sg-q">강남구 스키장</span></div>
-<ul><li>비슷한 장소로 대체 추천하지 않음</li><li>"찾지 못했어요" 안내</li><li>서울 밖 지명 · 의미 없는 입력도 같은 방식으로 처리</li></ul>
-<img src="img/seoulguide/notfound.jpg" alt="강남구 스키장 질문에 찾지 못했다고 안내하는 화면" loading="lazy">
-</div>
-<div class="sg-demo">
-<div class="sg-demo-head"><i>04</i><b>지하철 길찾기</b><span class="sg-q">중화역에서 숭례문 가려면 어떻게 가?</span></div>
-<ul><li>1~8호선 최단 경로 계산 (호선 · 환승 · 도보 · 예상 시간)</li><li>지도 경로선 · 출발 / 환승 / 도착 표시</li><li>카카오맵 · 네이버지도 길찾기 링크 · 경로 기반 AI 설명</li></ul>
-<img src="img/seoulguide/route.jpg" alt="중화역에서 숭례문 가는 지하철 경로. 호선 배지, 환승, 지도 경로선" loading="lazy">
+<p class="pf-modal-label">화면</p>
+<div class="mg-screens">
+<figure class="mg-screen">
+<img src="img/motoground/home.png" alt="모토그라운드 메인 화면" loading="lazy">
+<figcaption><b>메인</b><span>바이크 검색과 인기 검색어, 각 메뉴로 바로 가는 첫 화면</span></figcaption>
+</figure>
+<figure class="mg-screen">
+<img src="img/motoground/community.png" alt="모토그라운드 커뮤니티 화면" loading="lazy">
+<figcaption><b>커뮤니티</b><span>공지, 자유게시판, 투어 후기, 정비 Q&amp;A, 모임·번개, 용품 리뷰 6개 게시판. 댓글·답글, 추천, 공유</span></figcaption>
+</figure>
+<figure class="mg-screen">
+<img src="img/motoground/market.png" alt="모토그라운드 중고 매물 목록 화면" loading="lazy">
+<figcaption><b>중고 매물</b><span>장르·제조사·지역·가격·배기량·연식·주행거리 7가지 필터와 정렬로 매물 검색</span></figcaption>
+</figure>
+<figure class="mg-screen">
+<img src="img/motoground/market-detail.jpg" alt="모토그라운드 중고 매물 상세 화면" loading="lazy">
+<figcaption><b>매물 상세</b><span>사진 넘겨 보기, 가격·지역, 찜과 공유. 판매자 연락처는 로그인한 회원에게만 공개하고 안전거래 체크리스트 제공</span></figcaption>
+</figure>
+<figure class="mg-screen">
+<img src="img/motoground/explore.png" alt="모토그라운드 모델 탐색 화면" loading="lazy">
+<figcaption><b>모델 탐색</b><span>멋진·편한·여행·클래식 중 원하는 라이딩 성향을 고르면 어울리는 기종을 추천</span></figcaption>
+</figure>
+<figure class="mg-screen">
+<img src="img/motoground/place.png" alt="모토그라운드 플레이스 화면" loading="lazy">
+<figcaption><b>플레이스</b><span>라이더 카페, 정비소, 바이크 주차 등을 카카오맵과 목록으로 함께 보고, 분류·지역·내 주변으로 찾기</span></figcaption>
+</figure>
+<figure class="mg-screen">
+<img src="img/motoground/goods.jpg" alt="모토그라운드 용품 화면" loading="lazy">
+<figcaption><b>용품</b><span>헬멧, 재킷, 글러브 등 라이더가 올린 용품을 종류·상태·지역별로 비교</span></figcaption>
+</figure>
 </div>
 </div>
 </dialog>
@@ -3297,6 +3319,18 @@ document.querySelectorAll('.pf-modal').forEach(function (dialog) {
     }
   });
 })();
+window.addEventListener('beforeprint', function () {
+  document.querySelectorAll('details:not([open])').forEach(function (d) {
+    d.open = true;
+    d.dataset.printOpened = '';
+  });
+});
+window.addEventListener('afterprint', function () {
+  document.querySelectorAll('details[data-print-opened]').forEach(function (d) {
+    d.open = false;
+    delete d.dataset.printOpened;
+  });
+});
 (function () {
   var el = document.querySelector('.pf-visits');
   fetch('https://unhot2.goatcounter.com/counter/TOTAL.json')
